@@ -14,7 +14,11 @@ Add `--split-days` to get one replay per play day.
 
 ## Playback
 
-Merged replays need the multipov mod next to Flashback. To build it, copy your Flashback jar into `multipov/libs/` and run:
+Merged replays need the multipov mod: download `multipov-1.0.0.jar` from [Releases](https://github.com/Sirsyorrz/flashback-merge/releases/latest) and put it in your instance's `mods` folder next to Flashback and Fabric API. Without it Flashback can't play a merged replay.
+
+### Building multipov
+
+Copy your Flashback jar into `multipov/libs/` and run:
 
 ```
 cd multipov
