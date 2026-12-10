@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.sirsyorrz.multipov.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ReplayGamePacketHandlerAccessor",
+    "ReplayServerAccessor",
+    "ReplayServerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

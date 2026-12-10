@@ -1,0 +1,32 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.15-SNAPSHOT'
+}
+
+version = project.mod_version
+group = 'dev.sirsyorrz'
+base { archivesName = 'multipov' }
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/multipov.accesswidener')
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    compileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // Flashback isn't published to a maven; drop the jar you run into libs/.
+    compileOnly fileTree(dir: 'libs', include: 'Flashback-*.jar')
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    it.options.release = 25
+}
